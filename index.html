@@ -54,8 +54,6 @@ body{
     justify-content:center;
 }
 
-/* Rotating RGB ring */
-
 .profile::before{
     content:"";
     position:absolute;
@@ -72,8 +70,6 @@ body{
         0 0 55px magenta;
 }
 
-/* Outer lighting ring */
-
 .profile::after{
     content:"";
     position:absolute;
@@ -85,12 +81,10 @@ body{
 }
 
 @keyframes rotate{
-    to{
-        transform:rotate(360deg);
-    }
+    to{transform:rotate(360deg)}
 }
 
-/* ORIGINAL PHOTO — NO COLOUR EFFECT */
+/* ORIGINAL PHOTO */
 
 .profile img{
     position:relative;
@@ -102,7 +96,6 @@ body{
     object-position:center;
     border:5px solid black;
     background:black;
-
     filter:none !important;
     opacity:1 !important;
     mix-blend-mode:normal !important;
@@ -156,19 +149,71 @@ h1{
     50%{opacity:0}
 }
 
+/* PAIRING BOX */
+
+.pair-box{
+    margin-top:30px;
+    padding:20px 15px;
+    background:#050510;
+    border:2px solid cyan;
+    border-radius:18px;
+    box-shadow:
+        0 0 20px #00ffff88,
+        inset 0 0 20px #ff00ff22;
+}
+
+.pair-box h2{
+    color:cyan;
+    font-size:19px;
+    margin-bottom:18px;
+    text-shadow:0 0 15px cyan;
+}
+
+#phone{
+    width:100%;
+    padding:16px;
+    background:black;
+    border:2px solid magenta;
+    border-radius:12px;
+    color:#00ff88;
+    text-align:center;
+    font-size:20px;
+    font-family:monospace;
+    outline:none;
+    box-shadow:0 0 15px #ff00ff77;
+}
+
+#phone:focus{
+    border-color:cyan;
+    box-shadow:0 0 25px cyan;
+}
+
+#phone::placeholder{
+    color:#888;
+}
+
+.help{
+    color:#aaa;
+    font-size:12px;
+    margin-top:10px;
+}
+
 /* BUTTONS */
 
 .buttons{
     display:grid;
     gap:15px;
-    margin-top:30px;
+    margin-top:20px;
 }
 
 .btn{
     display:block;
+    width:100%;
     padding:16px;
     text-decoration:none;
     color:white;
+    font-family:monospace;
+    font-size:15px;
     font-weight:bold;
     border:2px solid transparent;
     border-radius:12px;
@@ -179,6 +224,7 @@ h1{
         ) border-box;
     box-shadow:0 0 15px #ff00ff;
     transition:.3s;
+    cursor:pointer;
 }
 
 .btn:hover{
@@ -195,6 +241,39 @@ h1{
     box-shadow:
         0 0 20px magenta,
         0 0 35px blue;
+}
+
+.btn:disabled{
+    opacity:.7;
+    cursor:wait;
+}
+
+#result{
+    display:none;
+    margin-top:20px;
+    padding:18px;
+    background:black;
+    border:2px solid lime;
+    border-radius:12px;
+    color:#00ff88;
+    overflow-wrap:anywhere;
+    box-shadow:0 0 20px lime;
+}
+
+#result.error{
+    color:#ff5555;
+    border-color:#ff5555;
+    box-shadow:0 0 20px #ff000077;
+}
+
+#code{
+    display:block;
+    font-size:30px;
+    font-weight:bold;
+    margin:15px 0;
+    color:yellow;
+    letter-spacing:4px;
+    text-shadow:0 0 15px orange;
 }
 
 .features{
@@ -254,6 +333,10 @@ footer{
         width:170px;
         height:170px;
     }
+
+    #code{
+        font-size:24px;
+    }
 }
 </style>
 </head>
@@ -268,8 +351,6 @@ footer{
         [ SYSTEM ONLINE • ACCESS GRANTED ]
     </p>
 
-    <!-- OWNER PHOTO -->
-
     <div class="profile">
         <img
         src="https://i.ibb.co/7ds5qQ9k/IMG-20261228-WA0112.webp"
@@ -282,41 +363,69 @@ footer{
         WHATSAPP MULTI DEVICE BOT
     </p>
 
-    <!-- TERMINAL -->
+    <!-- HACKER TERMINAL -->
 
     <div class="terminal">
         <div id="typing"></div>
         <span class="cursor">█</span>
     </div>
 
-    <!-- BUTTONS -->
+    <!-- NUMBER AND PAIRING -->
 
-    <div class="buttons">
+    <div class="pair-box">
 
-        <a class="btn pair"
-        href="https://khanxmd-pair.onrender.com">
-        🔗 GET PAIRING CODE
-        </a>
+        <h2>📱 ENTER YOUR WHATSAPP NUMBER</h2>
 
-        <a class="btn"
-        href="https://github.com/ubaidullah272/UBAIDULLAH_MD-">
-        ⭐ GITHUB REPOSITORY
-        </a>
+        <form id="pairForm">
 
-        <a class="btn"
-        href="https://railway.app/new">
-        🚂 DEPLOY ON RAILWAY
-        </a>
+            <input
+                type="tel"
+                id="phone"
+                placeholder="923xxxxxxxxx"
+                autocomplete="tel"
+                required>
 
-        <a class="btn"
-        href="https://dashboard.heroku.com/new">
-        🟣 DEPLOY ON HEROKU
-        </a>
+            <p class="help">
+                Country code ke sath number likhein.
+                + ya spaces na lagayen.
+            </p>
 
-        <a class="btn"
-        href="https://whatsapp.com/channel/0029VbDjiNDBPzjYfUnIlK3Y">
-        📢 WHATSAPP CHANNEL
-        </a>
+            <div class="buttons">
+
+                <button
+                    type="submit"
+                    id="pairBtn"
+                    class="btn pair">
+                    🔗 GET PAIRING CODE
+                </button>
+
+                <a
+                    class="btn"
+                    href="https://whatsapp.com/channel/0029VbDjiNDBPzjYfUnIlK3Y">
+                    📢 WHATSAPP CHANNEL
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- PAIRING RESULT -->
+
+        <div id="result" aria-live="polite">
+
+            <p id="message"></p>
+
+            <strong id="code"></strong>
+
+            <button
+                id="copyBtn"
+                class="btn"
+                type="button"
+                style="display:none">
+                📋 COPY CODE
+            </button>
+
+        </div>
 
     </div>
 
@@ -374,20 +483,18 @@ footer{
 
         <a class="btn"
         href="https://wa.me/923356772088">
-        💬 CONTACT OWNER
+            💬 CONTACT OWNER
         </a>
 
     </div>
 
     <footer>
-
-        © 2026 UBAIDULLAH_MD
+        © 2027 UBAIDULLAH_MD
 
         <br><br>
 
         OWNED & MANAGED BY
         UBAIDULLAH BALOCH
-
     </footer>
 
 </div>
@@ -399,21 +506,23 @@ footer{
 const canvas=document.getElementById("matrix");
 const ctx=canvas.getContext("2d");
 
+const letters="01UBAIDULLAHMDHACKERBOT@#$%&";
+const fontSize=15;
+
+let drops=[];
+
 function resize(){
     canvas.width=window.innerWidth;
     canvas.height=window.innerHeight;
+
+    drops=Array(
+        Math.ceil(canvas.width/fontSize)
+    ).fill(1);
 }
 
 resize();
 
 window.addEventListener("resize",resize);
-
-const letters=
-"01UBAIDULLAHMDHACKERBOT@#$%&";
-
-const fontSize=15;
-
-const drops=Array(300).fill(1);
 
 function matrix(){
 
@@ -427,10 +536,9 @@ function matrix(){
         ctx.fillStyle=
         `hsl(${(Date.now()/15+i*20)%360},100%,55%)`;
 
-        const letter=
-        letters[Math.floor(
-            Math.random()*letters.length
-        )];
+        const letter=letters[
+            Math.floor(Math.random()*letters.length)
+        ];
 
         ctx.fillText(
             letter,
@@ -438,8 +546,10 @@ function matrix(){
             drops[i]*fontSize
         );
 
-        if(drops[i]*fontSize>canvas.height
-            && Math.random()>.975){
+        if(
+            drops[i]*fontSize>canvas.height
+            && Math.random()>.975
+        ){
             drops[i]=0;
         }
 
@@ -452,12 +562,11 @@ setInterval(matrix,50);
 /* HACKER TYPING */
 
 const lines=[
-    "> Initializing UBAIDULLAH_MD...",
+    "> Welcome to UBAIDULLAH_MD...",
     "> Loading bot modules...",
-    "> Connecting WhatsApp system...",
-    "> Owner verified successfully...",
-    "> System ready.",
-    "> Welcome to UBAIDULLAH_MD."
+    "> Multi-device pairing portal...",
+    "> Preparing secure connection...",
+    "> System ready."
 ];
 
 let line=0;
@@ -471,7 +580,7 @@ function typeWriter(){
 
         if(char<lines[line].length){
 
-            typing.innerHTML+=lines[line][char];
+            typing.textContent+=lines[line][char];
 
             char++;
 
@@ -479,7 +588,9 @@ function typeWriter(){
 
         }else{
 
-            typing.innerHTML+="<br>";
+            typing.appendChild(
+                document.createElement("br")
+            );
 
             line++;
             char=0;
@@ -490,6 +601,125 @@ function typeWriter(){
 }
 
 typeWriter();
+
+/* RAILWAY PAIRING API */
+
+const PAIR_API="";
+
+const form=document.getElementById("pairForm");
+const phone=document.getElementById("phone");
+const pairBtn=document.getElementById("pairBtn");
+const result=document.getElementById("result");
+const message=document.getElementById("message");
+const code=document.getElementById("code");
+const copyBtn=document.getElementById("copyBtn");
+
+function showResult(text,isError=false){
+
+    result.style.display="block";
+
+    result.classList.toggle("error",isError);
+
+    message.textContent=text;
+    code.textContent="";
+    copyBtn.style.display="none";
+}
+
+form.addEventListener("submit",async function(e){
+
+    e.preventDefault();
+
+    const number=phone.value.trim();
+
+    if(!/^[1-9][0-9]{7,14}$/.test(number)){
+
+        showResult(
+            "Sahi WhatsApp number country code ke sath likhein. Misal: 923xxxxxxxxx",
+            true
+        );
+
+        return;
+    }
+
+    if(!PAIR_API){
+
+        showResult(
+            "Railway pairing server abhi connect nahi hua.",
+            true
+        );
+
+        return;
+    }
+
+    pairBtn.disabled=true;
+
+    pairBtn.textContent="⏳ GENERATING CODE...";
+
+    showResult("Pairing code ban raha hai...");
+
+    try{
+
+        const response=await fetch(PAIR_API,{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+                phone:number
+            })
+        });
+
+        if(!response.ok){
+            throw new Error("Server error");
+        }
+
+        const data=await response.json();
+
+        if(!data.code){
+            throw new Error("Code not received");
+        }
+
+        showResult("Aap ka WhatsApp pairing code:");
+
+        code.textContent=data.code;
+
+        copyBtn.style.display="block";
+
+    }catch(error){
+
+        showResult(
+            "Pairing code nahi mila. Server connection check karein.",
+            true
+        );
+
+    }finally{
+
+        pairBtn.disabled=false;
+
+        pairBtn.textContent="🔗 GET PAIRING CODE";
+    }
+});
+
+/* COPY PAIRING CODE */
+
+copyBtn.addEventListener("click",async function(){
+
+    try{
+
+        await navigator.clipboard.writeText(
+            code.textContent
+        );
+
+        copyBtn.textContent="✅ CODE COPIED";
+
+    }catch(error){
+
+        copyBtn.textContent="Code manually copy karein";
+    }
+});
 
 </script>
 
