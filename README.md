@@ -26,7 +26,7 @@ UBAIDULLAH_MD
 
 ---
 
-> **Deploy New Version `5.0.0`**  
+> **Deploy New Version `1.0.0`**  
 
 ---
 
