@@ -4,22 +4,20 @@
   "description": "UBAIDULLAH_MD, a Multi Device Whatsapp Bot to Enhance Whatsapp Communication Experience",
   "main": "./index.js",
   "type": "commonjs",
-  "--engines": {
+  "engines": {
     "node": ">=20.0.0"
   },
   "scripts": {
-    "start": "pm2 start index.js --deep-monitoring --attach --name UBAIDULLAH_MD",
+    "start": "node index.js",
     "stop": "pm2 stop UBAIDULLAH_MD",
     "restart": "pm2 restart UBAIDULLAH_MD"
   },
   "keywords": [
     "UBAIDULLAH_MD",
-    "UBAIDULLAH_MD",
-    "JAWAD-XMD",
     "whatsapp-bot",
-    "jawad-api"
+    "ubaidullah-api"
   ],
-  "author": "JawadTechXD",
+  "author": "Ubaidullah BaLoch",
   "license": "MIT",
   "dependencies": {
     "@vitalets/google-translate-api": "^9.2.0",
@@ -62,10 +60,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/JawadTechXD/JAWAD-MD.git"
+    "url": "git+https://github.com/ubaidullah272/UBAIDULLAH_MD-.git"
   },
   "bugs": {
-    "url": "https://github.com/JawadTechXD/JAWAD-MD/issues"
+    "url": "https://github.com/ubaidullah272/UBAIDULLAH_MD-/issues"
   },
-  "homepage": "https://github.com/JawadTechXD/JAWAD-MD#readme"
+  "homepage": "https://github.com/ubaidullah272/UBAIDULLAH_MD-#readme"
 }
